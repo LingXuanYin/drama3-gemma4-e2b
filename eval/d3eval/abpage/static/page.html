@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>盲听 A/B</h1>
+  <p class="intro">每条左边是 A、右边是 B。两边都听完再选：A 好、差不多、或 B 好。选了以后这一条就揭晓 A、B 各是哪个，揭晓后仍可以改备注（改选择会被记下）。结果自动存在这个浏览器里，刷新、关掉再开都还在；听完点「导出结果」下载一个 JSON。</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="status-row">
+    <span><span id="done">0</span> / <span id="total">@@TOTAL@@</span> 已评，还剩 <span id="left">@@TOTAL@@</span> 条</span>
+    <span class="save-state" id="saved"></span>
+    <button type="button" id="export" class="export">导出结果</button>
+  </div>
+</header>
+<main>
+@@BODY@@
+</main>
+@@DATA@@
+<script>
+@@JS@@
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "clone-zh",
+    "ability": "voice_cloning",
+    "text": "今天下午三点，我们在图书馆门口碰头，记得带上上次借的那两本书。",
+    "references": [
+      {"audio_path": "D:/drama3_data/voices/preset/seed/audio/xiaoman.wav", "text": "嗨，我是小满，今天也要元气满满的创作哦。今天想听点什么呢？"}
+    ],
+    "previous_takes": [],
+    "max_new_tokens": 200
+  },
+  {
+    "id": "multi-zh",
+    "ability": "multi_speaker",
+    "text": "<|speaker:0|>你周末打算做什么？<|speaker:1|>我想去河边走走，天气好的话再骑会儿车。<|speaker:0|>那算我一个。",
+    "references": [
+      {"audio_path": "D:/drama3_data/voices/preset/seed/audio/xiaoman.wav", "text": "<|speaker:0|>嗨，我是小满，今天也要元气满满的创作哦。今天想听点什么呢？"},
+      {"audio_path": "D:/drama3_data/voices/preset/seed/audio/generic.wav", "text": "<|speaker:1|>这是 内置通用测试音色，适合快速试听与测试。"}
+    ],
+    "previous_takes": [],
+    "max_new_tokens": 250
+  },
+  {
+    "id": "pointtag-zh",
+    "ability": "point_tag",
+    "text": "你猜怎么着，[laughs] 我昨天居然把钥匙忘在冰箱里了。[sighs] 找了整整一个晚上。",
+    "references": [
+      {"audio_path": "D:/drama3_data/voices/preset/seed/audio/qinglan.wav", "text": "我是清岚，愿我的声音。"}
+    ],
+    "previous_takes": [],
+    "max_new_tokens": 250
+  },
+  {
+    "id": "edit-zh",
+    "ability": "continuation_editing",
+    "text": "嗨，我是小满，明天也要认认真真地创作哦。今天想听点什么呢？",
+    "references": [
+      {"audio_path": "D:/drama3_data/voices/preset/seed/audio/xiaoman.wav", "text": "嗨，我是小满，今天也要元气满满的创作哦。今天想听点什么呢？"}
+    ],
+    "previous_takes": [
+      {"audio_path": "D:/drama3_data/voices/preset/seed/audio/xiaoman.wav", "text": "嗨，我是小满，今天也要元气满满的创作哦。今天想听点什么呢？"}
+    ],
+    "max_new_tokens": 200
+  }
+]

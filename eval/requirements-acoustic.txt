@@ -1,0 +1,145 @@
+# 声学检测（badcase 的 reverb、noise，eval/d3eval/badcase/acoustic.py）的环境，版本全部钉死。
+# 只装在 D:/drama3_data/envs/refqc（CPU，Python 3.11），不装进打分 venv：brouhaha 要求 numpy<2，
+# 打分 venv 的 numpy 是 2.x，两者不能共存。打分 venv（envs/eval）不需要这些包；测试在那里会跳过声学的模型测试。
+#
+# 装法（Git Bash；先 source 缓存目录的环境变量，见 D:/drama3_repo/.tmp/d3-eval/refqc/env.sh 的同类设置）：
+#   uv venv --python D:/drama3_data/envs/python/cpython-3.11-windows-x86_64-none/python.exe D:/drama3_data/envs/refqc
+#   uv pip install --python D:/drama3_data/envs/refqc/Scripts/python.exe --index-url https://pypi.tuna.tsinghua.edu.cn/simple -r eval/requirements-acoustic.txt
+#   uv pip install --python D:/drama3_data/envs/refqc/Scripts/python.exe --index-url https://pypi.tuna.tsinghua.edu.cn/simple --no-deps <brouhaha-vad 克隆目录>   # 作者仓库 commit 9132cbe62ac78f90abdbc21bcf6ec6cfe9bb4891
+#   uv pip install --python D:/drama3_data/envs/refqc/Scripts/python.exe --index-url https://pypi.tuna.tsinghua.edu.cn/simple --no-deps <SRMRpy 克隆目录>        # commit fee009779cef96bed34db3a7e31d10f3ad1ea133，只用于标定对照，不进标签
+# 克隆用 git（GitHub 走代理）；gammatone 在镜像上直接有 1.0.3。
+#
+# 权重：D:/drama3_data/models/brouhaha/best.ckpt。来自 ModelScope pyannote/brouhaha 的 pytorch_model.bin，
+# 与作者仓库 models/best/checkpoints/best.ckpt 逐字节相同（git blob sha1 32bc3378e5e592c410d09d4667a786a2663d1da6），
+# AcousticScorer 加载前会校验这个 sha1。
+#
+# 关键版本的理由：
+#   torch==2.5.1        PyPI 的 Windows 轮子是 CPU 版（2.5.1+cpu）。没有在 torch>=2.6 上验证：2.6 起 torch.load 默认
+#                       weights_only=True，老的 Lightning ckpt 可能加载不了。
+#   numpy==1.26.4       brouhaha 的 requirements.txt 要求 numpy<2.0。
+#   speechbrain==0.5.16 brouhaha 的 requirements.txt 要求 speechbrain<1.0（作者 CI 用的也是 0.5.16）。
+#   pyannote.audio==3.2.0  brouhaha/inference.py 用 model.receptive_field，这个属性 3.2 才有（3.1.1 会报 AttributeError）；
+#                       作者 requirements 的范围 >=3.1,<3.3.1 包含 3.2.0。
+#   speechmos==0.0.1.1  DNSMOS P.835 的 onnx 随包自带；它的 DNSMOS.__init__ 用 ORT 默认线程数，代码里改成 8 线程。
+#
+# 下面是 uv pip freeze 的全量（去掉了两个本地克隆包）。
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+alembic==1.20.1
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+asteroid-filterbanks==0.4.0
+attrs==26.1.0
+audioread==3.1.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpickle==3.1.3
+colorama==0.4.6
+coloredlogs==15.0.1
+colorlog==6.12.0
+contourpy==1.3.3
+cycler==0.12.1
+decorator==5.3.2
+docopt==0.6.2
+einops==0.8.2
+filelock==4.3.1
+flatbuffers==25.12.19
+fonttools==4.69.1
+frozenlist==1.8.0
+fsspec==2026.9.0
+gammatone==1.0.3
+h11==0.16.0
+hf-xet==1.8.0
+httpcore2==2.16.2
+httpx2==2.16.2
+huggingface-hub==2.4.0
+humanfriendly==10.0
+hyperpyyaml==1.2.3
+idna==3.20
+iniconfig==2.3.1
+jinja2==3.1.6
+joblib==1.6.0
+julius==0.2.8
+kiwisolver==1.5.1
+lazy-loader==0.6
+librosa==0.10.2.post1
+lightning==2.6.6
+lightning-utilities==0.15.3
+llvmlite==0.50.0
+mako==1.4.3
+markdown-it-py==4.3.0
+markupsafe==3.0.4
+matplotlib==3.11.2
+mdurl==0.1.2
+mpmath==1.3.0
+msgpack==1.2.4
+multidict==7.2.1
+narwhals==2.29.0
+networkx==3.6.1
+numba==0.68.1
+numpy==1.26.4
+omegaconf==2.4.0
+onnxruntime==1.20.1
+optuna==5.1.0
+packaging==26.4
+pandas==3.0.6
+pillow==13.0.0
+platformdirs==4.14.8
+pluggy==1.7.0
+pooch==1.9.0
+primepy==1.3
+propcache==0.5.4
+protobuf==7.36.2
+pyannote-audio==3.2.0
+pyannote-core==5.0.0
+pyannote-database==5.1.3
+pyannote-metrics==3.2.1
+pyannote-pipeline==3.0.1
+pycparser==3.12
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+pyparsing==3.3.3
+pypinyin==0.55.0
+pyreadline3==3.5.6
+pytest==9.2.0
+python-dateutil==4.0.0
+pytorch-lightning==2.6.6
+pytorch-metric-learning==2.9.0
+pyyaml==6.0.4
+requests==2.34.2
+rich==15.0.0
+ruamel-yaml==0.18.17
+ruamel-yaml-clib==0.2.15
+scikit-learn==1.9.1
+scipy==1.13.1
+semver==3.1.2
+sentencepiece==0.2.3
+shellingham==1.5.4
+sortedcontainers==2.4.0
+soundfile==0.14.0
+soxr==1.1.0
+speechbrain==0.5.16
+speechmos==0.0.1.1
+sqlalchemy==2.1.9
+sympy==1.13.1
+tabulate==0.10.0
+tensorboardx==2.6.5
+threadpoolctl==3.8.0
+torch==2.5.1
+torch-audiomentations==0.12.0
+torch-pitch-shift==1.2.5
+torchaudio==2.5.1
+torchmetrics==1.9.0
+tqdm==4.70.1
+truststore==0.10.5
+typer==0.29.3
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+urllib3==2.8.0
+yarl==1.25.1

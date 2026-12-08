@@ -1,0 +1,14 @@
+Drama3-Gemma4-E2B Distillation & Runtime Codebase
+
+1. Project Source Code (`student/`, `teacher/`, `datagen/`, `eval/`, `docs/`):
+   Copyright (c) 2026 LingXuanYin (NCYG).
+   Released under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+2. Model Weights Notice (`NCYG/drama3-gemma4-e2b-v4`):
+   - Because the distilled Student model retains frozen structural components (`lm_head`, `audio_decoder`,
+     semantic/codebook embedding priors, and `codec.pth` interface) from Fish Audio Drama 3
+     (https://huggingface.co/fishaudio/drama-3), the Student model weights constitute a Derivative Work
+     governed by the Fish Audio Community License (research and personal use; hosted commercial TTS API
+     service requires separate authorization from Fish Audio).
+   - The Gemma-4-E2B text decoder architecture and frozen text embeddings (https://huggingface.co/google/gemma-4-E2B)
+     are licensed under the Apache License, Version 2.0.

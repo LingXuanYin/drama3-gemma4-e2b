@@ -1,0 +1,48 @@
+# Scoring and smoke-test dependencies for the d3-eval line.
+# Target: Windows 11, CPython 3.11, A100 (sm_80). The V100 (sm_70) dropped off the bus and is out of service.
+# Installed by eval/setup_env.sh. Versions resolved on 2026-11-26 with uv 0.13.10.
+# Direct dependencies are pinned; transitive versions are whatever uv resolves.
+
+--find-links https://mirrors.aliyun.com/pytorch-wheels/cu126/
+# CUDA 12.6 build (its arch list includes sm_70). The +cu126 local tag selects this build.
+torch==2.7.1+cu126
+torchaudio==2.7.1+cu126
+
+# ASR (official cal_wer path): paraformer-zh via funasr, text normalisation via zhconv/zhon.
+# funasr 1.4.x requires rapidfuzz>=3, which conflicts with jiwer 2.5.2+ (rapidfuzz==2.13.7).
+# funasr is therefore held at 1.3.10, the newest 1.3.x without a base rapidfuzz requirement.
+funasr==1.3.10
+modelscope==1.40.3
+zhconv==1.4.3
+zhon==2.1.1
+# Official run_wer.py uses jiwer.compute_measures (see README on why jiwer stays at 2.6.0).
+# jiwer 2.3.0 pins python-Levenshtein==0.12.2, which has no Windows wheel and needs MSVC to build.
+jiwer==2.6.0
+
+# Modules imported directly by the official scripts (run_wer.py, verification.py).
+transformers==4.57.6
+fire==0.4.0
+librosa==0.11.0
+soundfile==0.14.0
+scipy==1.17.1
+numpy==2.4.6
+tqdm==4.70.1
+requests==2.34.2
+
+# SIM: the official ECAPA model loads s3prl through torch.hub (s3prl/s3prl). That hub copy is built
+# from the PyPI sdist by tools/download_assets.py, not fetched from GitHub. The pip package is
+# installed as the ticket lists it; the official path uses the hub copy.
+s3prl==0.4.18
+
+# Asset download and model fetching. The downloads themselves use requests against the mirrors.
+# gdown is listed by the ticket but no asset step uses it: Google Drive is not used (mirror-only).
+huggingface-hub==0.36.2
+gdown==6.5.2
+
+# Badcase transcript matching (d3eval/badcase/transcript.py): the 读音容忍 check reads each character's main
+# pinyin reading plus the readings the phrase table uses at least 5 times, and the phrase table itself.
+# Pure Python, no dependencies.
+pypinyin==0.55.0
+
+# Tests (also already present in the shared venv).
+pytest==9.2.0
